@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1220">
+  <title>RideProfit Calculator</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #0b1220;
+      --panel: #121d2e;
+      --panel-light: #18263a;
+      --text: #f3f7fb;
+      --muted: #a7b5c8;
+      --green: #39d98a;
+      --green-dark: #143b30;
+      --border: #29384d;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 32px 16px;
+      background:
+        radial-gradient(ellipse at top, #142641 0%, var(--background) 55%);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+    }
+
+    .container {
+      width: min(100%, 760px);
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 28px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 7px 12px;
+      border: 1px solid #28644a;
+      border-radius: 999px;
+      background: var(--green-dark);
+      color: var(--green);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 8vw, 3.2rem);
+      letter-spacing: -0.05em;
+    }
+
+    header p {
+      max-width: 520px;
+      margin: 12px auto 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .card {
+      padding: clamp(20px, 5vw, 32px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      background: rgba(18, 29, 46, 0.94);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+    }
+
+    h2 {
+      margin: 0 0 20px;
+      font-size: 1.2rem;
+    }
+
+    .fields {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    input {
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      outline: none;
+      background: #0c1524;
+      color: var(--text);
+      font: inherit;
+      font-size: 1rem;
+    }
+
+    input:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(57, 217, 138, 0.15);
+    }
+
+    .results {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .result {
+      min-width: 0;
+      padding: 18px 14px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--panel-light);
+    }
+
+    .result.primary {
+      border-color: #28644a;
+      background: linear-gradient(145deg, #173b31, #142b2b);
+    }
+
+    .result-label {
+      display: block;
+      min-height: 40px;
+      color: var(--muted);
+      font-size: 0.83rem;
+      line-height: 1.4;
+    }
+
+    .result-value {
+      display: block;
+      margin-top: 8px;
+      color: var(--green);
+      font-size: clamp(1.2rem, 4vw, 1.65rem);
+      font-weight: 750;
+      overflow-wrap: anywhere;
+    }
+
+    .note {
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 560px) {
+      body {
+        padding: 24px 14px;
+      }
+
+      .fields {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .results {
+        grid-template-columns: 1fr;
+      }
+
+      .result {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      .result-label {
+        min-height: 0;
+      }
+
+      .result-value {
+        margin-top: 0;
+        text-align: right;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <span class="badge">HERRAMIENTA PARA CONDUCTORES</span>
+      <h1>RideProfit Calculator</h1>
+      <p>
+        Descubre cuánto ganas realmente después de gasolina, y revisa tus
+        ganancias por hora y por milla.
+      </p>
+    </header>
+
+    <section class="card" aria-labelledby="calculator-title">
+      <h2 id="calculator-title">Resumen de tu jornada</h2>
+
+      <div class="fields">
+        <div>
+          <label for="income">Ingresos diarios ($)</label>
+          <input id="income" type="number" inputmode="decimal"
+                 min="0" step="0.01" placeholder="Ej. 180">
+        </div>
+
+        <div>
+          <label for="gas">Gastos de gasolina ($)</label>
+          <input id="gas" type="number" inputmode="decimal"
+                 min="0" step="0.01" placeholder="Ej. 32">
+        </div>
+
+        <div>
+          <label for="miles">Millas recorridas</label>
+          <input id="miles" type="number" inputmode="decimal"
+                 min="0" step="0.1" placeholder="Ej. 120">
+        </div>
+
+        <div>
+          <label for="hours">Horas trabajadas</label>
+          <input id="hours" type="number" inputmode="decimal"
+                 min="0" step="0.1" placeholder="Ej. 8">
+        </div>
+      </div>
+
+      <div class="results" aria-live="polite">
+        <div class="result primary">
+          <span class="result-label">Ganancia después de gasolina</span>
+          <strong class="result-value" id="net">$0.00</strong>
+        </div>
+
+        <div class="result">
+          <span class="result-label">Ganancia por hora</span>
+          <strong class="result-value" id="perHour">—</strong>
+        </div>
+
+        <div class="result">
+          <span class="result-label">Ganancia por milla</span>
+          <strong class="result-value" id="perMile">—</strong>
+        </div>
+      </div>
+
+      <p class="note">
+        Esta estimación resta únicamente la gasolina. No incluye impuestos,
+        mantenimiento, seguro ni otros gastos.
+      </p>
+    </section>
+  </main>
+
+  <script>
+    const incomeInput = document.getElementById("income");
+    const gasInput = document.getElementById("gas");
+    const milesInput = document.getElementById("miles");
+    const hoursInput = document.getElementById("hours");
+
+    const money = new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD"
+    });
+
+    function getNumber(input) {
+      const value = Number.parseFloat(input.value);
+      return Number.isFinite(value) && value > 0 ? value : 0;
+    }
+
+    function updateCalculator() {
+      const income = getNumber(incomeInput);
+      const gas = getNumber(gasInput);
+      const miles = getNumber(milesInput);
+      const hours = getNumber(hoursInput);
+
+      const net = income - gas;
+
+      document.getElementById("net").textContent = money.format(net);
+      document.getElementById("perHour").textContent =
+        hours > 0 ? money.format(net / hours) : "—";
+      document.getElementById("perMile").textContent =
+        miles > 0 ? money.format(net / miles) : "—";
+    }
+
+    [incomeInput, gasInput, milesInput, hoursInput].forEach((input) => {
+      input.addEventListener("input", updateCalculator);
+    });
+
+    updateCalculator();
+  </script>
+</body>
+</html>
